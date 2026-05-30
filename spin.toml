@@ -1,0 +1,34 @@
+#:schema https://schemas.spinframework.dev/spin/manifest-v2/latest.json
+
+spin_manifest_version = 2
+
+[application]
+name = "hello"
+version = "0.1.0"
+authors = ["HCNX <blackteka@gmail.com>"]
+description = "rs"
+
+[[trigger.http]]
+route = "/..."
+component = "hello"
+
+[component.hello]
+source = "target/wasm32-wasip1/release/hello.wasm"
+allowed_outbound_hosts = ["http://api.telegram.org", "https://api.telegram.org", "https://openrouter.ai", "http://openrouter.ai"]
+key_value_stores = ["default"]
+
+environment = { }
+
+[component.hello.variables]
+telegram_token = "{{ telegram_token }}"
+telegram_secret = "{{ telegram_secret }}"
+fermyon_cloud = "{{ fermyon_cloud }}"
+telegram_api_endpoint = "https://api.telegram.org/bot{{ telegram_token }}"
+openrouter_api_endpoint = "{{ openrouter_api_endpoint }}"
+openrouter_key = "{{ openrouter_key }}"
+conf = "{{ conf }}"
+
+
+[component.hello.build]
+command = "cargo build --target wasm32-wasip1 --release"
+watch = ["src/**/*.rs", "Cargo.toml"]
